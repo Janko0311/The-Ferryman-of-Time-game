@@ -1,0 +1,205 @@
+:root {
+  --ink-ivory: #F5EFE2;
+  --ink-muted: rgba(245, 239, 226, 0.76);
+  --gold-radiant: #F5C76B;
+  --gold-soft: rgba(245, 199, 107, 0.36);
+  --indigo-mist: #7CA5D8;
+  --amber-warm: #E89F65;
+  --seal-vermilion: #C8523B;
+
+  --vignette-sanctuary: radial-gradient(
+    ellipse at center,
+    rgba(10, 16, 32, 0.42) 0%,
+    rgba(6, 10, 22, 0.78) 100%
+  );
+
+  --font-serif-zh: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  --font-sans-zh: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  --text-hero: 54px;
+  --text-chapter: 40px;
+  --text-item: 28px;
+  --text-lyric: 28px;
+  --text-caption: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #091024;
+  font-family: var(--font-serif-zh);
+  color: var(--ink-ivory);
+}
+
+/* Frameless Full-Screen Atmospheric Overlay */
+.sanctuary-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--vignette-sanctuary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 28px;
+  animation: slowDissolve 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Monument Valley Sacred Filigree Divider: ──── ◇ ──── */
+.sacred-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: min(460px, 78vw);
+  margin: 14px auto;
+  opacity: 0.85;
+}
+
+.sacred-divider::before,
+.sacred-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-radiant), transparent);
+}
+
+.sacred-diamond {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--gold-radiant);
+  transform: rotate(45deg);
+}
+
+/* Monument Valley Emblem Selection Row (Zero Boxy Borders) */
+.emblem-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: min(680px, 90vw);
+  min-height: 80px;
+  padding: 12px 26px;
+  background: linear-gradient(90deg, rgba(245, 239, 226, 0.04), transparent);
+  border: none;
+  border-left: 2px solid rgba(245, 239, 226, 0.18);
+  color: var(--ink-ivory);
+  font-family: var(--font-serif-zh);
+  text-align: left;
+  cursor: pointer;
+  transition: all 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.emblem-row:hover,
+.emblem-row:focus-visible {
+  background: linear-gradient(90deg, rgba(245, 199, 107, 0.14), transparent);
+  border-left-color: var(--gold-radiant);
+  outline: none;
+  transform: translateX(6px);
+}
+
+.emblem-row.active {
+  background: linear-gradient(90deg, rgba(245, 199, 107, 0.24), rgba(245, 199, 107, 0.03) 75%, transparent);
+  border-left: 3px solid var(--gold-radiant);
+}
+
+/* Luminous Ceremonial Action Button */
+.luminous-cta {
+  min-height: 78px;
+  padding: 14px 48px;
+  background: radial-gradient(ellipse at center, rgba(245, 199, 107, 0.24), rgba(245, 199, 107, 0.06));
+  border: 1px solid var(--gold-radiant);
+  border-radius: 999px;
+  color: var(--ink-ivory);
+  font-family: var(--font-serif-zh);
+  font-size: 30px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  box-shadow: 0 0 32px rgba(245, 199, 107, 0.18);
+  transition: all 450ms ease;
+}
+
+.luminous-cta:hover,
+.luminous-cta:focus-visible {
+  background: radial-gradient(ellipse at center, rgba(245, 199, 107, 0.38), rgba(245, 199, 107, 0.12));
+  box-shadow: 0 0 44px rgba(245, 199, 107, 0.35);
+  outline: none;
+}
+
+.whisper-btn {
+  min-height: 62px;
+  padding: 10px 26px;
+  background: rgba(12, 19, 36, 0.55);
+  border: 1px solid rgba(245, 239, 226, 0.32);
+  border-radius: 999px;
+  color: var(--ink-ivory);
+  font-family: var(--font-serif-zh);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: border-color 350ms ease, background 350ms ease;
+}
+
+.whisper-btn:hover,
+.whisper-btn:focus-visible {
+  border-color: var(--gold-radiant);
+  background: rgba(245, 199, 107, 0.16);
+  outline: none;
+}
+
+/* Reference Art #2: Angled Frosted Paper Lyric Ribbon (岁月字幕条) */
+.lyric-ribbon {
+  padding: 14px 46px;
+  background: rgba(15, 23, 42, 0.66);
+  border-top: 1px solid rgba(245, 199, 107, 0.35);
+  border-bottom: 1px solid rgba(245, 199, 107, 0.35);
+  backdrop-filter: blur(8px);
+  clip-path: polygon(18px 0%, 100% 0%, calc(100% - 18px) 100%, 0% 100%);
+  color: var(--ink-ivory);
+  font-size: var(--text-lyric);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+  max-width: 88vw;
+  animation: lyricFloat 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Watermarked Bottom Lantern Touch Zones */
+.lantern-touch-pill {
+  min-height: 84px;
+  background: linear-gradient(180deg, rgba(14, 22, 40, 0.38), rgba(14, 22, 40, 0.72));
+  border: 1px solid rgba(245, 239, 226, 0.24);
+  border-radius: 14px;
+  color: var(--ink-ivory);
+  font-family: var(--font-serif-zh);
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: transform 200ms ease, border-color 300ms ease, background 300ms ease;
+}
+
+.lantern-touch-pill:active {
+  transform: scale(0.97);
+  border-color: var(--gold-radiant);
+  background: rgba(245, 199, 107, 0.24);
+}
+
+@keyframes slowDissolve {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lyricFloat {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
