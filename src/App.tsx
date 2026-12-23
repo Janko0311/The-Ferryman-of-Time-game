@@ -1,4 +1,5 @@
-import { PaperStage2D } from './stage/PaperStage2D';
+import { GameplayCueOverlay } from './stage/GameplayCueOverlay';
+import { OrigamiStage3D } from './stage/OrigamiStage3D';
 import { useGameStore } from './state/useGameStore';
 import { GameplayHUD } from './ui/GameplayHUD';
 import { KeyGuideOverlay } from './ui/KeyGuideOverlay';
@@ -10,7 +11,8 @@ export default function App() {
 
   return (
     <>
-      <PaperStage2D />
+      <OrigamiStage3D />
+      <GameplayCueOverlay />
       {screen === 'MENU' && <MainMenu />}
       {screen === 'WARMUP_GUIDE' && <KeyGuideOverlay />}
       {screen === 'PLAYING' && <GameplayHUD />}

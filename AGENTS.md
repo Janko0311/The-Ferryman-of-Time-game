@@ -4,8 +4,8 @@
 
 | Phase | Status | Allowed Scope | Strictly Forbidden |
 |---|---|---|---|
-| **Phase 1: Poetic Storytelling UI, Atmospheric Stage & Core Loop** | **ACTIVE** | Vite + React + TS; Frameless Sacred Minimalist UI (`docs/UI_DESIGN.md`); 4-Act Life Memoir (`StoryScript.ts`); SVG Sacred Emblems; Dockside Lantern Ritual (`KeyGuideOverlay`); Dual-clock `AudioEngine` (`bgm.mp3` + **82 BPM 2:22 fallback**); `TelemetryStore` (hidden Caregiver export); Starry-to-Golden-Dawn 2D Canvas (`PaperStage2D.tsx`). | **DO NOT** invoke Blender MCP, write `bpy` scripts, or generate `.glb` assets in Phase 1. **DO NOT** render opaque beige form cards, boxy HTML button grids, or arcade score HUDs. |
-| **Phase 2: 3D Pop-up Origami & Blender MCP** | **LOCKED** | Procedural `.glb` origami assets (`docs/BLENDER_PIPELINE.md`), `@react-three/fiber` morph targets (`Basis` -> `Popped`), single wide camera Co-op boats. | Breaking 3-key input rules, adding failure states, or exposing clinical metrics to players. |
+| **Phase 1: Poetic Storytelling UI, Atmospheric Stage & Core Loop** | **COMPLETE (v3.0 signed off)** | Vite + React + TS; Frameless Sacred Minimalist UI (`docs/UI_DESIGN.md`); 4-Act Life Memoir (`StoryScript.ts`); SVG Sacred Emblems; Dockside Lantern Ritual (`KeyGuideOverlay`); Dual-clock `AudioEngine` (`bgm.mp3` + **82 BPM 2:22 fallback**); `TelemetryStore` (hidden Caregiver export); Starry-to-Golden-Dawn 2D Canvas stage (original v3.0 `PaperStage2D`, now superseded by Phase 2 `OrigamiStage3D.tsx` + `GameplayCueOverlay.tsx`). | **DO NOT** render opaque beige form cards, boxy HTML button grids, or arcade score HUDs. |
+| **Phase 2: 3D Pop-up Origami & Blender MCP** | **ACTIVE** | Procedural `.glb` origami assets (`docs/BLENDER_PIPELINE.md`, `scripts/blender_build_origami.py`), `@react-three/fiber` morph targets (`Basis` -> `Popped`), single wide camera Co-op boats (`OrigamiStage3D.tsx`), transparent gameplay cue overlay (`GameplayCueOverlay.tsx`). | Breaking 3-key input rules, adding failure states, or exposing clinical metrics to players. |
 
 ---
 
@@ -26,9 +26,13 @@ ferryman-of-time/
 ├── AGENTS.md                    # v3.0 Master Spec & Phase Gate
 ├── docs/
 │   ├── UI_DESIGN.md             # Sacred Minimalism UI, SVG Emblems & Poetic Copy Deck
-│   └── BLENDER_PIPELINE.md      # Phase 2 Procedural 3D Origami Spec (Locked)
+│   └── BLENDER_PIPELINE.md      # Phase 2 Procedural 3D Origami Spec (ACTIVE)
+├── scripts/
+│   └── blender_build_origami.py # Headless/live Blender builder -> public/models/*.glb
 ├── public/
-│   └── audio/                   # Optional bgm.mp3 (2:22) & beatmap.json
+│   ├── audio/                   # Optional bgm.mp3 (2:22) & beatmap.json
+│   ├── models/                  # Draco-compressed origami .glb (boat + 4 memory props)
+│   └── draco/                   # Self-hosted Draco WASM/JS decoder for GLTFLoader
 └── src/
     ├── core/                    # Pure TypeScript (Zero React imports)
     │   ├── AudioEngine.ts       # Web Audio BiquadFilter + 82 BPM pentatonic piano fallback
@@ -40,7 +44,8 @@ ferryman-of-time/
     ├── state/
     │   └── useGameStore.ts      # Zustand store (transient 60fps reads via getState())
     ├── stage/
-    │   └── PaperStage2D.tsx     # Starry sky -> Golden dawn horizon, moon ripples & boats
+    │   ├── OrigamiStage3D.tsx   # R3F 3D stage: sky/water shaders, origami props, Bloom + dawn clamp
+    │   └── GameplayCueOverlay.tsx # 60fps tick + chapter/lyric sync + 2D lantern cues over 3D scene
     ├── styles/
     │   └── tokens.css           # Sacred diamond filigree, frosted lyric ribbon & emblems
     ├── types/
